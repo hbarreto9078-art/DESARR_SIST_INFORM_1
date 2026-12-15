@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit - Sistema de Control de Rescates y Adopciones</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header style="margin-bottom: 2rem;">
+      <h1>Design System: Rescate & Adopción Animal</h1>
+      <p style="color: var(--color-text-muted);">Librería de componentes reutilizables desarrollada en CSS3 puro.</p>
+    </header>
+
+    <!-- 1. SECCIÓN DE BOTONES -->
+    <section class="section-block">
+      <h2 class="section-title">1. Botones e Interacción</h2>
+      <button type="button" class="btn btn-primary">Registrar Rescate (Primario)</button>
+      <button type="button" class="btn btn-secondary">Ver Historial (Secundario)</button>
+      <button type="button" class="btn btn-danger">Reportar Emergencia (Peligro)</button>
+    </section>
+
+    <!-- 2. SECCIÓN DE ALERTAS / BADGES -->
+    <section class="section-block">
+      <h2 class="section-title">2. Alertas / Badges de Urgencia</h2>
+      <span class="badge badge-high">Urgencia Alta - Atención Inmediata</span>
+      <span class="badge badge-medium">Urgencia Media - En Observación</span>
+      <span class="badge badge-low">Urgencia Baja - Listo para Adopción</span>
+    </section>
+
+    <!-- 3. SECCIÓN DE FORMULARIOS -->
+    <section class="section-block">
+      <h2 class="section-title">3. Elementos de Formulario</h2>
+      <form>
+        <div class="form-group">
+          <label for="animal-name" class="form-label">Nombre o Código del Animal</label>
+          <input type="text" id="animal-name" class="form-control" placeholder="Ej. Max - Rescate #042">
+        </div>
+
+        <div class="form-group">
+          <label for="urgency-level" class="form-label">Nivel de Urgencia del Caso</label>
+          <select id="urgency-level" class="form-control">
+            <option value="">Seleccione una opción...</option>
+            <option value="alta">Alta (Herido / Riesgo vital)</option>
+            <option value="media">Media (Desnutrición / Resguardo)</option>
+            <option value="baja">Baja (Sano / En adopción)</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. SECCIÓN DE TARJETAS (CARDS) -->
+    <section class="section-block">
+      <h2 class="section-title">4. Tarjetas de Fichas de Animales</h2>
+      <div class="cards-grid">
+        
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Luna (Canino)</h3>
+            <span class="badge badge-high">Urgencia Alta</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Edad aprox: 2 años | Zona: Centro</p>
+            <p>Rescatada con fractura en pata delantera. Requiere cirugía y hogar temporal urgente.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary">Asignar Veterinario</button>
+            <button class="btn btn-secondary">Ficha</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Simón (Felino)</h3>
+            <span class="badge badge-low">Listo Adopción</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Edad aprox: 8 meses | Zona: Norte</p>
+            <p>Vacunado, desparasitado y esterilizado. Muy sociable y apto para departamentos.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary">Iniciar Adopción</button>
+            <button class="btn btn-danger">Cancelar</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

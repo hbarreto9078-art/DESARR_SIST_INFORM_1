@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Rescates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <p class="subtitle">Sistema Web de Control de Rescate y Adopción Animal</p>
+        <h1>Casos de Rescate Registrados</h1>
+    </header>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="reportar.html">Reportar Animal</a></li>
+            <li><a href="rescates.html" class="active">Ver Rescates</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="section-block">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <h2 class="section-title" style="margin-bottom: 0; border-bottom: none;">Listado General</h2>
+                <a href="reportar.html" class="btn btn-primary">+ Nuevo Reporte</a>
+            </div>
+            
+            <!-- Tabla adaptable -->
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID Caso</th>
+                            <th>Nombre / Título</th>
+                            <th>Categoría</th>
+                            <th>Urgencia</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>001</strong></td>
+                            <td>Perrito Café (Parque Central)</td>
+                            <td>Perros</td>
+                            <td><span class="badge badge-high">Alta</span></td>
+                            <td>En recuperación</td>
+                        </tr>
+                        <tr>
+                            <td><strong>002</strong></td>
+                            <td>Gatito Tejado</td>
+                            <td>Gatos</td>
+                            <td><span class="badge badge-medium">Media</span></td>
+                            <td>Adoptado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Sistema de Control de Adopciones y Rescates &copy; 2026</p>
+    </footer>
+
+</body>
+</html>

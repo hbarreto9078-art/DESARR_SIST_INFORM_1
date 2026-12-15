@@ -1,36 +1,42 @@
 /* ==========================================================================
-   1. CONFIGURACIÓN DEL DESIGN SYSTEM (:root y Reset)
+1. CONFIGURACIÓN DEL DESIGN SYSTEM (:root y Reset)
    ========================================================================== */
 :root {
   /* Paleta de colores corporativa (Sistema de Rescates y Adopciones) */
-  --color-primary: #2b6cb0;        /* Azul confianza */
-  --color-primary-hover: #2c5282;
-  --color-secondary: #4a5568;      /* Gris pizarra neutro */
-  --color-secondary-hover: #2d3748;
-  
+  --color-primary: #1d4ed8;        /* Azul vibrante institucional */
+  --color-primary-dark: #1e3a8a;   /* Azul marino profundo */
+  --color-primary-hover: #2563eb;
+  --color-accent: #0d9488;         /* Verde esmeralda / turquesa rescate */
+  --color-accent-light: #ccfbf1;
+  --color-secondary: #475569;      /* Gris pizarra moderno */
+  --color-secondary-hover: #334155;
+
   /* Colores semánticos de estado y urgencia */
-  --color-success: #2f855a;        /* Verde adopción / urgencia baja */
-  --color-success-bg: #c6f6d5;
-  --color-warning: #b7791f;        /* Ámbar precaución / urgencia media */
-  --color-warning-bg: #fefcbf;
-  --color-danger: #c53030;         /* Rojo peligro / urgencia alta */
-  --color-danger-hover: #9b2c2c;
-  --color-danger-bg: #fed7d7;
+  --color-success: #15803d;        /* Verde adopción / urgencia baja */
+  --color-success-bg: #dcfce7;
+  --color-warning: #b45309;        /* Ámbar precaución / urgencia media */
+  --color-warning-bg: #fef3c7;
+  --color-danger: #b91c1c;         /* Rojo peligro / urgencia alta */
+  --color-danger-hover: #991b1b;
+  --color-danger-bg: #fee2e2;
 
   /* Colores neutros y superficies */
-  --color-bg: #f7fafc;
+  --color-bg: #eef2f6;
   --color-surface: #ffffff;
-  --color-text: #1a202c;
-  --color-text-muted: #718096;
-  --color-border: #cbd5e0;
+  --color-surface-alt: #f8fafc;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #cbd5e1;
 
-  /* Tipografía y espaciado */
+  /* Tipografía, bordes y sombras */
   --font-family-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 9999px;
-  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --transition-base: all 0.2s ease-in-out;
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+  --transition-base: all 0.25s ease;
 }
 
 /* Regla general box-sizing */
@@ -42,42 +48,167 @@
 
 body {
   font-family: var(--font-family-base);
-  background-color: var(--color-bg);
+  background: linear-gradient(180deg, #e0e7ff 0%, #f1f5f9 35%, #eef2f6 100%);
   color: var(--color-text);
   line-height: 1.6;
-  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Contenedor principal adaptable */
-.container {
-  max-width: 1100px;
+/* ==========================================================================
+2. ENCABEZADO (HEADER) Y BARRA DE NAVEGACIÓN (NAVBAR EN FILA)
+   ========================================================================== */
+.site-header {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, var(--color-accent) 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 2.25rem 1.5rem 2rem;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+}
+
+.site-header .subtitle {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #e0f2fe;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.3rem 1rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+
+.site-header h1 {
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Barra de navegación horizontal centrada */
+.navbar {
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+}
+
+.nav-links {
+  list-style: none;
+  max-width: 1120px;
   margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.nav-links a {
+  display: inline-block;
+  text-decoration: none;
+  color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: var(--transition-base);
+}
+
+.nav-links a:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.nav-links a.active {
+  background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+}
+
+/* ==========================================================================
+3. CONTENEDOR Y SECCIONES PRINCIPALES
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  flex-grow: 1;
 }
 
 .section-block {
   background: var(--color-surface);
-  padding: 1.5rem;
-  border-radius: var(--radius-md);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 2rem;
 }
 
+.section-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 65%, #f0fdfa 100%);
+  border-left: 6px solid var(--color-primary);
+}
+
+.section-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
 .section-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--color-bg);
-  color: var(--color-primary);
+  border-bottom: 3px solid var(--color-accent);
+  display: inline-block;
+}
+
+.section-header-flex .section-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 1.02rem;
+}
+
+.hero-article h3 {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
 }
 
 /* ==========================================================================
-   2. COMPONENTES: BOTONES
+4. COMPONENTES: BOTONES
    ========================================================================== */
 .btn {
   display: inline-block;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
-  padding: 0.65rem 1.25rem;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
   border: 2px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -85,82 +216,49 @@ body {
   transition: var(--transition-base);
 }
 
-/* Estados de foco accesibles */
 .btn:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.4);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
 }
 
-/* Botón Primario */
 .btn-primary {
-  background-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
   color: #ffffff;
 }
+
 .btn-primary:hover {
-  background-color: var(--color-primary-hover);
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.25);
 }
 
-/* Botón Secundario */
 .btn-secondary {
   background-color: var(--color-secondary);
   color: #ffffff;
 }
+
 .btn-secondary:hover {
   background-color: var(--color-secondary-hover);
 }
 
-/* Botón de Peligro */
 .btn-danger {
-  background-color: var(--color-danger);
+  background: linear-gradient(135deg, var(--color-danger) 0%, #dc2626 100%);
   color: #ffffff;
 }
+
 .btn-danger:hover {
-  background-color: var(--color-danger-hover);
-}
-.btn-danger:focus {
-  box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.4);
-}
-
-/* ==========================================================================
-   3. COMPONENTES: FORMULARIOS (Input y Select)
-   ========================================================================== */
-.form-group {
-  margin-bottom: 1.25rem;
-}
-
-.form-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-  color: var(--color-text);
-}
-
-.form-control {
-  width: 100%;
-  font-family: inherit;
-  font-size: 1rem;
-  padding: 0.65rem 0.85rem;
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  transition: var(--transition-base);
-}
-
-/* Efecto visual al recibir el foco */
-.form-control:focus {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.25);
+  background: linear-gradient(135deg, var(--color-danger-hover) 0%, var(--color-danger) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(185, 28, 28, 0.25);
 }
 
 /* ==========================================================================
-   4. COMPONENTES: ALERTAS / BADGES (Urgencia y Estado)
+5. COMPONENTES: ALERTAS / BADGES (Urgencia y Estado)
    ========================================================================== */
 .badge {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.8rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -170,25 +268,28 @@ body {
 .badge-high {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
+  border: 1px solid #fca5a5;
 }
 
 .badge-medium {
   background-color: var(--color-warning-bg);
   color: var(--color-warning);
+  border: 1px solid #fcd34d;
 }
 
 .badge-low {
   background-color: var(--color-success-bg);
   color: var(--color-success);
+  border: 1px solid #86efac;
 }
 
 /* ==========================================================================
-   5. COMPONENTES: TARJETAS (Cards de Animales)
+6. COMPONENTES: TARJETAS (Cards de Animales)
    ========================================================================== */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.75rem;
 }
 
 .card {
@@ -199,54 +300,247 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease;
+  transition: var(--transition-base);
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-6px);
+  border-color: var(--color-primary);
 }
 
 .card-header {
   padding: 1rem 1.25rem;
-  background-color: #edf2f7;
+  background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
 }
 
 .card-title {
   font-size: 1.15rem;
   font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
 }
 
 .card-body {
   padding: 1.25rem;
   flex-grow: 1;
-}
-
-.card-meta {
-  font-size: 0.9rem;
   color: var(--color-text-muted);
-  margin-bottom: 0.75rem;
 }
 
 .card-footer {
   padding: 1rem 1.25rem;
-  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  border-top: 1px solid #e2e8f0;
   display: flex;
-  gap: 0.5rem;
+  justify-content: center;
 }
 
-/* Diseño adaptable para móviles */
-@media (max-width: 600px) {
-  body {
-    padding: 1rem;
+.card-footer .btn {
+  width: 100%;
+}
+
+/* ==========================================================================
+7. COMPONENTES: FORMULARIOS Y NIVELES DE URGENCIA (reportar.html)
+   ========================================================================== */
+.form-fieldset {
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.form-legend {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.98rem;
+  padding: 0.7rem 0.9rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-base);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.urgency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.urgency-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.urgency-option:hover {
+  border-color: var(--color-primary);
+  background-color: #eff6ff;
+}
+
+.urgency-option input[type="radio"] {
+  margin-top: 0.3rem;
+  accent-color: var(--color-primary);
+  transform: scale(1.2);
+}
+
+.urgency-details {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+8. COMPONENTES: TABLA ADAPTABLE (rescates.html)
+   ========================================================================== */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  text-align: left;
+}
+
+.data-table thead {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: #ffffff;
+}
+
+.data-table th,
+.data-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.data-table th {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.data-table tbody tr:hover {
+  background-color: #eff6ff;
+}
+
+/* ==========================================================================
+9. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+.site-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  margin-top: auto;
+  border-top: 4px solid var(--color-accent);
+  font-size: 0.92rem;
+}
+
+.site-footer p {
+  margin-bottom: 0.35rem;
+}
+
+.site-footer p:first-child {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+10. DISEÑO ADAPTABLE PARA DISPOSITIVOS MÓVILES
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 1.75rem 1rem;
   }
-  .btn {
-    width: 100%;
-    margin-bottom: 0.5rem;
-  }
-  .card-footer {
+
+  .nav-links {
     flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-links li,
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .container {
+    margin: 1.25rem auto;
+    padding: 0 0.85rem;
+  }
+
+  .section-block {
+    padding: 1.25rem;
+  }
+
+  .btn,
+  .form-actions .btn {
+    width: 100%;
   }
 }

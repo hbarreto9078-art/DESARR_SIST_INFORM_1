@@ -1,94 +1,97 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UI Kit - Sistema de Control de Rescates y Adopciones</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Web de Control de Rescate y Adopción Animal - Inicio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <main class="container">
-    <header style="margin-bottom: 2rem;">
-      <h1>Design System: Rescate & Adopción Animal</h1>
-      <p style="color: var(--color-text-muted);">Librería de componentes reutilizables desarrollada en CSS3 puro.</p>
+    <header class="site-header">
+        <p class="subtitle">Proyecto Práctico - Maquetación Estructural y Diseño Adaptable</p>
+        <h1>SISTEMA WEB DE CONTROL DE RESCATE Y ADOPCIÓN ANIMAL</h1>
     </header>
 
-    <!-- 1. SECCIÓN DE BOTONES -->
-    <section class="section-block">
-      <h2 class="section-title">1. Botones e Interacción</h2>
-      <button type="button" class="btn btn-primary">Registrar Rescate (Primario)</button>
-      <button type="button" class="btn btn-secondary">Ver Historial (Secundario)</button>
-      <button type="button" class="btn btn-danger">Reportar Emergencia (Peligro)</button>
-    </section>
+    <!-- Barra de navegación común -->
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="reportar.html">Reportar Animal</a></li>
+            <li><a href="rescates.html">Ver Rescates</a></li>
+        </ul>
+    </nav>
 
-    <!-- 2. SECCIÓN DE ALERTAS / BADGES -->
-    <section class="section-block">
-      <h2 class="section-title">2. Alertas / Badges de Urgencia</h2>
-      <span class="badge badge-high">Urgencia Alta - Atención Inmediata</span>
-      <span class="badge badge-medium">Urgencia Media - En Observación</span>
-      <span class="badge badge-low">Urgencia Baja - Listo para Adopción</span>
-    </section>
+    <main class="container">
+        <section class="section-block">
+            <h2 class="section-title">Bienvenido al Sistema de Rescate</h2>
+            <article>
+                <h3>Información General del Refugio</h3>
+                <p>Nuestro refugio trabaja incansablemente para rescatar, rehabilitar y encontrar hogares para animales en necesidad. Nos especializamos en la atención de diversas especies.</p>
+            </article>
+        </section>
 
-    <!-- 3. SECCIÓN DE FORMULARIOS -->
-    <section class="section-block">
-      <h2 class="section-title">3. Elementos de Formulario</h2>
-      <form>
-        <div class="form-group">
-          <label for="animal-name" class="form-label">Nombre o Código del Animal</label>
-          <input type="text" id="animal-name" class="form-control" placeholder="Ej. Max - Rescate #042">
-        </div>
+        <!-- Sección de Especies e Imágenes con CSS Grid y Cards -->
+        <section class="section-block">
+            <h2 class="section-title">Nuestros Rescatados</h2>
+            <p>Atendemos principalmente a estas tres categorías:</p>
+            
+            <div class="cards-grid">
+                
+                <!-- Tarjeta Caninos -->
+                <article class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Caninos</h3>
+                        <span class="badge badge-low">Adopción Activa</span>
+                    </div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400" alt="Perro rescatado">
+                    <div class="card-body">
+                        <p>Brindamos refugio y atención médica a perros de todas las razas.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="rescates.html" class="btn btn-primary">Ver Casos</a>
+                    </div>
+                </article>
 
-        <div class="form-group">
-          <label for="urgency-level" class="form-label">Nivel de Urgencia del Caso</label>
-          <select id="urgency-level" class="form-control">
-            <option value="">Seleccione una opción...</option>
-            <option value="alta">Alta (Herido / Riesgo vital)</option>
-            <option value="media">Media (Desnutrición / Resguardo)</option>
-            <option value="baja">Baja (Sano / En adopción)</option>
-          </select>
-        </div>
-      </form>
-    </section>
+                <!-- Tarjeta Felinos -->
+                <article class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Felinos</h3>
+                        <span class="badge badge-medium">En Resguardo</span>
+                    </div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400" alt="Gato rescatado">
+                    <div class="card-body">
+                        <p>Cuidamos de gatos callejeros y abandonados hasta su adopción.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="rescates.html" class="btn btn-primary">Ver Casos</a>
+                    </div>
+                </article>
 
-    <!-- 4. SECCIÓN DE TARJETAS (CARDS) -->
-    <section class="section-block">
-      <h2 class="section-title">4. Tarjetas de Fichas de Animales</h2>
-      <div class="cards-grid">
-        
-        <article class="card">
-          <div class="card-header">
-            <h3 class="card-title">Luna (Canino)</h3>
-            <span class="badge badge-high">Urgencia Alta</span>
-          </div>
-          <div class="card-body">
-            <p class="card-meta">Edad aprox: 2 años | Zona: Centro</p>
-            <p>Rescatada con fractura en pata delantera. Requiere cirugía y hogar temporal urgente.</p>
-          </div>
-          <div class="card-footer">
-            <button class="btn btn-primary">Asignar Veterinario</button>
-            <button class="btn btn-secondary">Ficha</button>
-          </div>
-        </article>
+                <!-- Tarjeta Fauna Silvestre -->
+                <article class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Fauna Silvestre</h3>
+                        <span class="badge badge-high">Prioridad</span>
+                    </div>
+                    <img class="card-img" src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?w=400" alt="Fauna silvestre">
+                    <div class="card-body">
+                        <p>Colaboramos en el rescate y reintroducción de especies nativas.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="reportar.html" class="btn btn-danger">Reportar Emergencia</a>
+                    </div>
+                </article>
 
-        <article class="card">
-          <div class="card-header">
-            <h3 class="card-title">Simón (Felino)</h3>
-            <span class="badge badge-low">Listo Adopción</span>
-          </div>
-          <div class="card-body">
-            <p class="card-meta">Edad aprox: 8 meses | Zona: Norte</p>
-            <p>Vacunado, desparasitado y esterilizado. Muy sociable y apto para departamentos.</p>
-          </div>
-          <div class="card-footer">
-            <button class="btn btn-primary">Iniciar Adopción</button>
-            <button class="btn btn-danger">Cancelar</button>
-          </div>
-        </article>
+            </div>
+        </section>
+    </main>
 
-      </div>
-    </section>
-  </main>
+    <footer class="site-footer">
+        <p>Derechos Reservados &copy; 2026 | Refugio Animal</p>
+        <p>Dirección: Edificio Multicomercio, 10 de Agosto y Ricaurte. Portoviejo.</p>
+        <p>Contactos Telefónicos: 0987654321 - 0986421357 | Email: mascotasrescatadads@gmail.com</p>
+    </footer>
 
 </body>
 </html>
