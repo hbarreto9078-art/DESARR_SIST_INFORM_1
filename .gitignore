@@ -2,3 +2,5 @@
 ~$*
 *.tmp
 comandos para VSC.txt
+node_modules/
+.env
