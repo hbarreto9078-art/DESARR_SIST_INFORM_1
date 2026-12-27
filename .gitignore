@@ -3,4 +3,13 @@
 *.tmp
 comandos para VSC.txt
 node_modules/
+
+
+
+# Ignorar documentos de Word y archivos temporales
+*.docx
+*.doc
+~$*
+*.tmp
+
 .env
